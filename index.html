@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image to PDF Converter</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>Image to PDF Converter</h1>
+    <p class="subtitle">Turn images into PDFs with premium features.</p>
+
+    <div class="upload-area" id="upload-area">
+  <label for="fileInput" class="browse-area">
+    <p>Drag & Drop images here or <span class="browse">click to browse</span></p>
+    <input type="file" id="fileInput" multiple accept="image/*" hidden>
+  </label>
+</div>
+
+    <div id="preview"></div>
+
+    <div class="options">
+      <div class="option">
+        <input type="checkbox" id="compress" checked /> Compress Images
+      </div>
+      <div class="option">
+        <input type="checkbox" id="addBorders" checked /> Add Borders
+        <input type="number" id="borderSize" placeholder="Border Size (px)" />
+        <input type="color" id="borderColor" value="#000000" />
+      </div>
+      <div class="option">
+        <input type="checkbox" id="rotate" checked /> Rotate Images
+        <input type="number" id="rotationAngle" placeholder="Rotation Angle (deg)" />
+      </div>
+      <div class="option">
+        <input type="checkbox" id="customMargins" checked /> Custom Margins
+        <input type="number" id="marginSize" placeholder="Margin Size (px)" />
+      </div>
+      <div class="option">
+        <label for="addText">Add Text:</label>
+        <input type="text" id="addText" placeholder="Enter your text" />
+      </div>
+    </div>
+
+    <button id="convertBtn">Convert to PDF</button>
+
+    <div id="doneMessage" class="doneMessage">
+      ✅ Conversion complete! Your PDF is ready. Check your Downloads folder.
+      <button id="openFileBtn">Open File</button>
+      <span class="closeMessage" onclick="dismissMessage()">✖</span>
+    </div>
+  </div>
+
+  <audio id="successSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_d04871457b.mp3"></audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
